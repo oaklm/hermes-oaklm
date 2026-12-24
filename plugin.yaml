@@ -1,0 +1,11 @@
+name: oaklm
+kind: model-provider
+version: 1.0.0
+description: OakLM - DeepSeek, GLM, Qwen and Nemotron by the token, through one OpenAI-compatible API
+author: OakLM
+requires_hermes: ">=1.1.0"
+requires_env:
+  - name: OAKLM_API_KEY
+    description: OakLM API key, from the API keys page of the OakLM console
+    url: https://oaklm.com/?ref=hermes
+    secret: true
