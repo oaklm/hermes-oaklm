@@ -9,13 +9,13 @@ This plugin is made by OakLM. OakLM is not affiliated with Nous Research.
 You need Hermes Agent 1.1.0 or newer.
 
 1. Create an account on [oaklm.com](https://oaklm.com/?ref=hermes), then create an API key in the console. New accounts can start with $0.25 of free credit, no card needed. The number per day is limited, and each network gets one about once a month.
-2. Install the plugin:
+2. Install the plugin. Hermes asks for your key and saves it as `OAKLM_API_KEY`:
 
    ```bash
    hermes plugins install oaklm/hermes-oaklm --enable
    ```
 
-3. Run `hermes model`, pick **OakLM** and paste your key. Or put `OAKLM_API_KEY=...` in `~/.hermes/.env` and start with a model:
+3. Run `hermes model` and pick **OakLM**, or start with a model:
 
    ```bash
    hermes chat --provider oaklm -m deepseek-flash-4.1-cyber
