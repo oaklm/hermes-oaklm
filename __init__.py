@@ -79,7 +79,7 @@ plugin.provider(
                 "supports_tools": True,
                 "supports_reasoning": reasoning,
                 "supports_vision": False,
-                # OakLM ends a reply at 8,192 tokens by itself and refuses a request that asks for more.
+                # OakLM ends a reply at each model's own limit by itself, so no number is needed here.
                 "unsupported_params": ("max_tokens", "max_completion_tokens"),
             }
             for model, (context_window, reasoning) in MODELS.items()

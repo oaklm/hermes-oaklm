@@ -40,7 +40,7 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 ## Good to know
 
 - **Text only.** The models can't see images.
-- **Up to 8,192 tokens per reply.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
+- **Up to 8,192 or 16,384 tokens per reply, depending on the model.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
 - **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies, and Qwen3.8 Flash answers without thinking. `nemotron-3-super-120b` has no reasoning setting.
 - **Extra input tokens.** Each request to `nemotron-3-super-120b` includes about 2,000 extra input tokens, and one to `qwen3.8-flash` up to about 2,000.
 - **Cost.** What you were charged is in the OakLM console under Request logs.
