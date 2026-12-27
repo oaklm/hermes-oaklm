@@ -28,7 +28,6 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 | Model | Context |
 | --- | --- |
 | `deepseek-flash-4.1-cyber` | 1,000,000 |
-| `glm-5.3-flash-cyber` | 1,000,000 |
 | `deepseek-v4.1-flash-1214` | 1,000,000 |
 | `deepseek-v4-pro-0813` | 1,000,000 |
 | `glm-5.3` | 1,000,000 |
