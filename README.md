@@ -8,7 +8,7 @@ This plugin is made by OakLM. OakLM is not affiliated with Nous Research.
 
 You need Hermes Agent 1.1.0 or newer.
 
-1. Create an account on [oaklm.com](https://oaklm.com/?ref=hermes), then create an API key in the console. New accounts can start with $0.25 of free credit, no card needed. The number per day is limited, and each network gets one about once a month.
+1. Create an account on [oaklm.com](https://oaklm.com/?ref=hermes), then create an API key in the console. Top-ups start at $5, and the credit never expires.
 2. Install the plugin. Hermes asks for your key and saves it as `OAKLM_API_KEY`:
 
    ```bash
