@@ -1,6 +1,6 @@
 """OakLM as a Hermes model provider: pick OakLM in ``hermes model`` or pass ``--provider oaklm``.
 
-OakLM (https://oaklm.com) is an OpenAI-compatible API for open models, paid per token from prepaid credit or
+OakLM (https://oaklm.com) is an OpenAI-compatible API for text models, paid per token from prepaid credit or
 with a 30-day plan. What this plugin adds over a custom endpoint:
 
 * The picker lists the models on sale now, read from OakLM's own model list.
@@ -22,17 +22,26 @@ from hermes_sdk.providers import ProviderProfile
 # The levels the API accepts.
 EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-# id -> (context window in tokens, takes a reasoning effort), from https://oaklm.com/models on 2026-12-24.
+# id -> (context window in tokens, takes a reasoning effort), from https://oaklm.com/models on 2026-12-28.
 # The picker reads GET https://api.oaklm.com/v1/models live. This is the fallback, and what Hermes knows
 # about each model.
 MODELS: dict[str, tuple[int, bool]] = {
     "deepseek-flash-4.1-cyber": (1_000_000, True),
-    "glm-5.3-flash-cyber": (1_000_000, True),
+    "kimi-k3.1-pro-cyber": (1_000_000, True),
+    "glm-5.4": (1_000_000, True),
+    "kimi-k3.2-flash": (1_000_000, True),
     "deepseek-v4.1-flash-1214": (1_000_000, True),
     "deepseek-v4-pro-0813": (1_000_000, True),
     "glm-5.3": (1_000_000, True),
+    "glm-5.3-flash": (1_000_000, True),
+    "qwen3.8-max": (1_000_000, True),
     "qwen3.8-flash": (1_000_000, True),
+    "mimo-v2.6-pro": (1_000_000, True),
+    "mimo-v2.6-flash": (700_000, True),
     "nemotron-3-super-120b": (262_144, False),
+    "oak-flash": (240_000, True),
+    "gpt-6.2-sol": (922_000, False),
+    "gpt-6.1-terra": (922_000, False),
 }
 
 
@@ -62,7 +71,7 @@ plugin.provider(
     OakLMProfile(
         name="oaklm",
         display_name="OakLM",
-        description="OakLM - DeepSeek, GLM, Qwen and Nemotron by the token",
+        description="OakLM - DeepSeek, GLM, Kimi, Qwen and GPT by the token",
         signup_url="https://oaklm.com/?ref=hermes",
         env_vars=("OAKLM_API_KEY", "OAKLM_BASE_URL"),
         base_url="https://api.oaklm.com/v1",
@@ -70,7 +79,7 @@ plugin.provider(
         api_mode="chat_completions",
         # Summaries and other background tasks. It is OakLM's most stable model.
         default_aux_model="deepseek-flash-4.1-cyber",
-        # There is no JSON mode, so Hermes asks for JSON in the message instead.
+        # OakLM does not enforce JSON, so Hermes asks for it in the message instead.
         unsupported_response_formats=("json_object", "json_schema"),
         fallback_models=tuple(MODELS),
         model_capabilities={

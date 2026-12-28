@@ -27,7 +27,8 @@ class EffortTest(unittest.TestCase):
         self.assertEqual(sent({"enabled": False}), ({}, {"reasoning_effort": "none"}))
 
     def test_leaves_the_level_out_for_a_model_without_reasoning(self):
-        self.assertEqual(sent({"enabled": True, "effort": "high"}, "nemotron-3-super-120b"), ({}, {}))
+        for model in ("nemotron-3-super-120b", "gpt-6.2-sol", "gpt-6.1-terra"):
+            self.assertEqual(sent({"enabled": True, "effort": "high"}, model), ({}, {}))
 
     def test_a_model_added_later_takes_a_level(self):
         self.assertEqual(sent({"enabled": True, "effort": "low"}, "new-model"), ({}, {"reasoning_effort": "low"}))
