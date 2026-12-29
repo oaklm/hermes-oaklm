@@ -1,7 +1,7 @@
 name: oaklm
 kind: model-provider
-version: 1.1.0
-description: OakLM - DeepSeek, GLM, Kimi, Qwen and GPT by the token, through one OpenAI-compatible API
+version: 1.2.0
+description: OakLM - DeepSeek, GLM, Kimi and GPT by the token, through one OpenAI-compatible API
 author: OakLM
 requires_hermes: ">=1.1.0"
 requires_env:

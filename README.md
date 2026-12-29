@@ -1,6 +1,6 @@
 # OakLM for Hermes Agent
 
-[OakLM](https://oaklm.com/?ref=hermes) as a model provider in [Hermes Agent](https://github.com/NousResearch/hermes-agent): DeepSeek, GLM, Kimi, Qwen, GPT, MiMo and Nemotron through one OpenAI-compatible API, paid by the token from prepaid credit or with a 30-day plan.
+[OakLM](https://oaklm.com/?ref=hermes) as a model provider in [Hermes Agent](https://github.com/NousResearch/hermes-agent): DeepSeek, GLM, Kimi and GPT through one OpenAI-compatible API, paid by the token from prepaid credit or with a 30-day plan.
 
 This plugin is made by OakLM. OakLM is not affiliated with Nous Research.
 
@@ -28,23 +28,16 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 | Model | Context |
 | --- | --- |
 | `deepseek-flash-4.1-cyber` | 1,000,000 |
-| `kimi-k3.1-pro-cyber` | 1,000,000 |
+| `deepseek-v4.1-flash-1214-cyber` | 1,000,000 |
+| `glm-5.3-flash-cyber` | 1,000,000 |
 | `glm-5.4` | 1,000,000 |
 | `kimi-k3.2-flash` | 1,000,000 |
 | `deepseek-v4.1-flash-1214` | 1,000,000 |
-| `deepseek-v4-pro-0813` | 1,000,000 |
 | `glm-5.3` | 1,000,000 |
-| `glm-5.3-flash` | 1,000,000 |
-| `qwen3.8-max` | 1,000,000 |
-| `qwen3.8-flash` | 1,000,000 |
-| `mimo-v2.6-pro` | 1,000,000 |
-| `mimo-v2.6-flash` | 700,000 |
-| `nemotron-3-super-120b` | 262,144 |
-| `oak-flash` | 240,000 |
 | `gpt-6.2-sol` | 922,000 |
 | `gpt-6.1-terra` | 922,000 |
 
-`kimi-k3.1-pro-cyber`, `glm-5.4` and `kimi-k3.2-flash` need credit you bought or one of the two larger plans. Independent resellers answer for `kimi-k3.2-flash` and could read what you send, so leave out passwords and private data there.
+`deepseek-v4.1-flash-1214-cyber`, `glm-5.3-flash-cyber`, `glm-5.4` and `kimi-k3.2-flash` need credit you bought or one of the two larger plans. Independent resellers answer for `kimi-k3.2-flash` and could read what you send, so leave out passwords and private data there.
 
 `deepseek-flash-4.1-cyber` is the most stable one, so Hermes also uses it for background tasks such as summaries, unless you choose another model for them. Some of the others are sometimes busy, and the picker then leaves them out. A request that fails before any answer text arrives is free.
 
@@ -52,8 +45,8 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 
 - **Text only.** The models can't see images.
 - **Up to 6,144, 8,192 or 16,384 tokens per reply, depending on the model.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
-- **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies, and Qwen3.8 Flash, GLM 5.3 Flash and Oak Flash answer without thinking. `nemotron-3-super-120b`, `gpt-6.2-sol` and `gpt-6.1-terra` have no reasoning setting.
-- **Extra input tokens.** Each request to `nemotron-3-super-120b` includes about 2,000 extra input tokens, and one to `qwen3.8-flash` up to about 2,000.
+- **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies. `gpt-6.2-sol` and `gpt-6.1-terra` have no reasoning setting.
+- **Extra input tokens.** Each request to `gpt-6.2-sol` and `gpt-6.1-terra` includes about 4,500 extra input tokens.
 - **Cost.** What you were charged is in the OakLM console under Request logs.
 
 ## What it does with your data
