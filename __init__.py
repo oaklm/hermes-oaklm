@@ -33,6 +33,7 @@ MODELS: dict[str, int] = {
     "qwen4-max": 983_000,
     "minimax-m4": 1_000_000,
     "grok-4.7": 500_000,
+    "mistral-5-flash": 1_000_000,
     "glm-5.3": 1_000_000,
 }
 
