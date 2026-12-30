@@ -34,19 +34,16 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 | `kimi-k3.2-flash` | 1,000,000 |
 | `deepseek-v4.1-flash-1214` | 1,000,000 |
 | `glm-5.3` | 1,000,000 |
-| `gpt-6.2-sol` | 922,000 |
-| `gpt-6.1-terra` | 922,000 |
 
-`deepseek-v4.1-flash-1214-cyber`, `glm-5.3-flash-cyber`, `glm-5.4` and `kimi-k3.2-flash` need credit you bought or one of the two larger plans. Independent resellers answer for `kimi-k3.2-flash` and could read what you send, so leave out passwords and private data there.
+Independent resellers answer for `kimi-k3.2-flash`, and during an outage also for `deepseek-v4.1-flash-1214` and `glm-5.3`. They could read what you send, so leave out passwords and private data there.
 
 `deepseek-flash-4.1-cyber` is the most stable one, so Hermes also uses it for background tasks such as summaries, unless you choose another model for them. Some of the others are sometimes busy, and the picker then leaves them out. A request that fails before any answer text arrives is free.
 
 ## Good to know
 
 - **Text only.** The models can't see images.
-- **Up to 6,144, 8,192 or 16,384 tokens per reply, depending on the model.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
-- **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies. `gpt-6.2-sol` and `gpt-6.1-terra` have no reasoning setting.
-- **Extra input tokens.** Each request to `gpt-6.2-sol` and `gpt-6.1-terra` includes about 4,500 extra input tokens.
+- **Up to 8,192 or 16,384 tokens per reply, depending on the model.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
+- **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies.
 - **Cost.** What you were charged is in the OakLM console under Request logs.
 
 ## What it does with your data

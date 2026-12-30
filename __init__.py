@@ -22,19 +22,17 @@ from hermes_sdk.providers import ProviderProfile
 # The levels the API accepts.
 EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-# id -> (context window in tokens, takes a reasoning effort), from https://oaklm.com/models on 2026-12-29.
+# id -> context window in tokens, from https://oaklm.com/models on 2026-12-30.
 # The picker reads GET https://api.oaklm.com/v1/models live. This is the fallback, and what Hermes knows
 # about each model.
-MODELS: dict[str, tuple[int, bool]] = {
-    "deepseek-flash-4.1-cyber": (1_000_000, True),
-    "deepseek-v4.1-flash-1214-cyber": (1_000_000, True),
-    "glm-5.3-flash-cyber": (1_000_000, True),
-    "glm-5.4": (1_000_000, True),
-    "kimi-k3.2-flash": (1_000_000, True),
-    "deepseek-v4.1-flash-1214": (1_000_000, True),
-    "glm-5.3": (1_000_000, True),
-    "gpt-6.2-sol": (922_000, False),
-    "gpt-6.1-terra": (922_000, False),
+MODELS: dict[str, int] = {
+    "deepseek-flash-4.1-cyber": 1_000_000,
+    "deepseek-v4.1-flash-1214-cyber": 1_000_000,
+    "glm-5.3-flash-cyber": 1_000_000,
+    "glm-5.4": 1_000_000,
+    "kimi-k3.2-flash": 1_000_000,
+    "deepseek-v4.1-flash-1214": 1_000_000,
+    "glm-5.3": 1_000_000,
 }
 
 
@@ -54,7 +52,7 @@ class OakLMProfile(ProviderProfile):
     def build_api_kwargs_extras(
         self, *, reasoning_config: dict | None = None, model: str | None = None, **context: Any
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        effort = effort_for(reasoning_config) if MODELS.get(model or "", (0, True))[1] else None
+        effort = effort_for(reasoning_config)
         return {}, ({"reasoning_effort": effort} if effort else {})
 
 
@@ -64,7 +62,7 @@ plugin.provider(
     OakLMProfile(
         name="oaklm",
         display_name="OakLM",
-        description="OakLM - DeepSeek, GLM, Kimi and GPT by the token",
+        description="OakLM - DeepSeek, GLM and Kimi by the token",
         signup_url="https://oaklm.com/?ref=hermes",
         env_vars=("OAKLM_API_KEY", "OAKLM_BASE_URL"),
         base_url="https://api.oaklm.com/v1",
@@ -79,12 +77,12 @@ plugin.provider(
             model: {
                 "context_window": context_window,
                 "supports_tools": True,
-                "supports_reasoning": reasoning,
+                "supports_reasoning": True,
                 "supports_vision": False,
                 # OakLM ends a reply at each model's own limit by itself, so no number is needed here.
                 "unsupported_params": ("max_tokens", "max_completion_tokens"),
             }
-            for model, (context_window, reasoning) in MODELS.items()
+            for model, context_window in MODELS.items()
         },
     )
 )
