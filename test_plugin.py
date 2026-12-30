@@ -9,7 +9,7 @@ oaklm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oaklm)
 
 
-def sent(reasoning_config, model="deepseek-flash-4.1-cyber"):
+def sent(reasoning_config, model="deepseek-v4.1-flash-1214"):
     profile = oaklm.OakLMProfile(name="oaklm")
     return profile.build_api_kwargs_extras(reasoning_config=reasoning_config, model=model)
 

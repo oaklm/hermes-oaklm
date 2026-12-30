@@ -22,16 +22,17 @@ from hermes_sdk.providers import ProviderProfile
 # The levels the API accepts.
 EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-# id -> context window in tokens, from https://oaklm.com/models on 2026-12-30.
+# id -> context window in tokens, from https://oaklm.com/models on 2026-12-31.
 # The picker reads GET https://api.oaklm.com/v1/models live. This is the fallback, and what Hermes knows
 # about each model.
 MODELS: dict[str, int] = {
-    "deepseek-flash-4.1-cyber": 1_000_000,
-    "deepseek-v4.1-flash-1214-cyber": 1_000_000,
-    "glm-5.3-flash-cyber": 1_000_000,
+    "deepseek-v4.1-flash-1214": 1_000_000,
     "glm-5.4": 1_000_000,
     "kimi-k3.2-flash": 1_000_000,
-    "deepseek-v4.1-flash-1214": 1_000_000,
+    "kimi-k3.1-pro": 1_000_000,
+    "qwen4-max": 983_000,
+    "minimax-m4": 1_000_000,
+    "grok-4.7": 500_000,
     "glm-5.3": 1_000_000,
 }
 
@@ -68,8 +69,8 @@ plugin.provider(
         base_url="https://api.oaklm.com/v1",
         auth_type="api_key",
         api_mode="chat_completions",
-        # Summaries and other background tasks. It is OakLM's most stable model.
-        default_aux_model="deepseek-flash-4.1-cyber",
+        # Summaries and other background tasks. It is the model that costs the least.
+        default_aux_model="deepseek-v4.1-flash-1214",
         # OakLM does not enforce JSON, so Hermes asks for it in the message instead.
         unsupported_response_formats=("json_object", "json_schema"),
         fallback_models=tuple(MODELS),

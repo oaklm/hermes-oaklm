@@ -1,6 +1,6 @@
 # OakLM for Hermes Agent
 
-[OakLM](https://oaklm.com/?ref=hermes) as a model provider in [Hermes Agent](https://github.com/NousResearch/hermes-agent): DeepSeek, GLM, Kimi and GPT through one OpenAI-compatible API, paid by the token from prepaid credit or with a 30-day plan.
+[OakLM](https://oaklm.com/?ref=hermes) as a model provider in [Hermes Agent](https://github.com/NousResearch/hermes-agent): DeepSeek, GLM, Kimi, Qwen, MiniMax and Grok through one OpenAI-compatible API, paid by the token from prepaid credit or with a 30-day plan.
 
 This plugin is made by OakLM. OakLM is not affiliated with Nous Research.
 
@@ -18,7 +18,7 @@ You need Hermes Agent 1.1.0 or newer.
 3. Run `hermes model` and pick **OakLM**, or start with a model:
 
    ```bash
-   hermes chat --provider oaklm -m deepseek-flash-4.1-cyber
+   hermes chat --provider oaklm -m deepseek-v4.1-flash-1214
    ```
 
 ## Models
@@ -27,17 +27,18 @@ The picker reads the models on sale from `GET https://api.oaklm.com/v1/models`. 
 
 | Model | Context |
 | --- | --- |
-| `deepseek-flash-4.1-cyber` | 1,000,000 |
-| `deepseek-v4.1-flash-1214-cyber` | 1,000,000 |
-| `glm-5.3-flash-cyber` | 1,000,000 |
+| `deepseek-v4.1-flash-1214` | 1,000,000 |
 | `glm-5.4` | 1,000,000 |
 | `kimi-k3.2-flash` | 1,000,000 |
-| `deepseek-v4.1-flash-1214` | 1,000,000 |
+| `kimi-k3.1-pro` | 1,000,000 |
+| `qwen4-max` | 983,000 |
+| `minimax-m4` | 1,000,000 |
+| `grok-4.7` | 500,000 |
 | `glm-5.3` | 1,000,000 |
 
-Independent resellers answer for `kimi-k3.2-flash`, and during an outage also for `deepseek-v4.1-flash-1214` and `glm-5.3`. They could read what you send, so leave out passwords and private data there.
+Independent resellers answer for `kimi-k3.2-flash`, `kimi-k3.1-pro`, `qwen4-max`, `minimax-m4` and `grok-4.7`, and during an outage also for `deepseek-v4.1-flash-1214` and `glm-5.3`. They could read what you send, so leave out passwords and private data there.
 
-`deepseek-flash-4.1-cyber` is the most stable one, so Hermes also uses it for background tasks such as summaries, unless you choose another model for them. Some of the others are sometimes busy, and the picker then leaves them out. A request that fails before any answer text arrives is free.
+`deepseek-v4.1-flash-1214` costs the least, so Hermes also uses it for background tasks such as summaries, unless you choose another model for them. Models are sometimes busy, and the picker then leaves them out. A request that fails before any answer text arrives is free.
 
 ## Good to know
 
