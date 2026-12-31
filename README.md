@@ -45,7 +45,7 @@ Independent resellers answer for `kimi-k3.2-flash`, `gemini-4-neon`, `kimi-k3.1-
 
 ## Good to know
 
-- **Text only here.** Most OakLM models read pictures since 31 December 2026, but this plugin still announces them as text models.
+- **Pictures.** Nine of the eleven models read them: attach one, or let Hermes open an image file with its vision tool. `deepseek-v4-pro-0813` and `glm-5.3` take text only, so Hermes has `deepseek-v4.1-flash-1214` describe an attached picture for them. We checked all three ways with Hermes 1.1.2 on 1 January 2027.
 - **Up to 8,192 or 16,384 tokens per reply, depending on the model.** OakLM sets this limit, so the plugin leaves out the limit in Hermes's own settings.
 - **Reasoning.** Hermes's reasoning effort is sent as `reasoning_effort`. If you haven't set one, the model's own default applies.
 - **Cost.** What you were charged is in the OakLM console under Request logs.

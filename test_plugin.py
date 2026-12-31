@@ -30,5 +30,15 @@ class EffortTest(unittest.TestCase):
         self.assertEqual(sent({"enabled": True, "effort": "low"}, "new-model"), ({}, {"reasoning_effort": "low"}))
 
 
+class PictureTest(unittest.TestCase):
+    def test_names_the_models_that_read_pictures(self):
+        from providers import get_provider_profile
+
+        capabilities = get_provider_profile("oaklm").model_capabilities
+        blind = {model for model, able in capabilities.items() if not able["supports_vision"]}
+        self.assertEqual(blind, {"deepseek-v4-pro-0813", "glm-5.3"})
+        self.assertEqual(set(capabilities), set(oaklm.MODELS))
+
+
 if __name__ == "__main__":
     unittest.main()

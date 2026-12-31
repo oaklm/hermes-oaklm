@@ -1,10 +1,10 @@
 """OakLM as a Hermes model provider: pick OakLM in ``hermes model`` or pass ``--provider oaklm``.
 
-OakLM (https://oaklm.com) is an OpenAI-compatible API for text models, paid per token from prepaid credit or
-with a 30-day plan. What this plugin adds over a custom endpoint:
+OakLM (https://oaklm.com) is an OpenAI-compatible API for language models, paid per token from prepaid
+credit or with a 30-day plan. What this plugin adds over a custom endpoint:
 
 * The picker lists the models on sale now, read from OakLM's own model list.
-* The context window, tool support, reasoning and text-only input are declared for each model.
+* The context window, tool support, reasoning and picture input are declared for each model.
 * Hermes's reasoning effort goes out as ``reasoning_effort``. With none set, the model's default applies.
 * Hermes leaves the output limit to OakLM, so a retry after a cut-off reply never asks for more than it allows.
 
@@ -22,7 +22,7 @@ from hermes_sdk.providers import ProviderProfile
 # The levels the API accepts.
 EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-# id -> context window in tokens, from https://oaklm.com/models on 2026-12-31.
+# id -> context window in tokens, from https://oaklm.com/models on 2027-01-01.
 # The picker reads GET https://api.oaklm.com/v1/models live. This is the fallback, and what Hermes knows
 # about each model.
 MODELS: dict[str, int] = {
@@ -38,6 +38,9 @@ MODELS: dict[str, int] = {
     "deepseek-v4-pro-0813": 1_000_000,
     "glm-5.3": 1_000_000,
 }
+
+# These two take text only. All others read pictures, also the ones that a tool returns.
+TEXT_ONLY = {"deepseek-v4-pro-0813", "glm-5.3"}
 
 
 def effort_for(reasoning_config: Any) -> str | None:
@@ -82,7 +85,7 @@ plugin.provider(
                 "context_window": context_window,
                 "supports_tools": True,
                 "supports_reasoning": True,
-                "supports_vision": False,
+                "supports_vision": model not in TEXT_ONLY,
                 # OakLM ends a reply at each model's own limit by itself, so no number is needed here.
                 "unsupported_params": ("max_tokens", "max_completion_tokens"),
             }
