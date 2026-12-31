@@ -29,11 +29,13 @@ MODELS: dict[str, int] = {
     "deepseek-v4.1-flash-1214": 1_000_000,
     "glm-5.4": 1_000_000,
     "kimi-k3.2-flash": 1_000_000,
+    "gemini-4-neon": 1_000_000,
     "kimi-k3.1-pro": 1_000_000,
     "qwen4-max": 983_000,
     "minimax-m4": 1_000_000,
     "grok-4.7": 500_000,
     "mistral-5-flash": 1_000_000,
+    "deepseek-v4-pro-0813": 1_000_000,
     "glm-5.3": 1_000_000,
 }
 
